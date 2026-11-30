@@ -40,17 +40,15 @@ In order to pass validation, the test must resolve to TRUE. If it resolves to FA
 
 ## Local Development & Testing
 
-You can install and run the following commands locally without Docker & Docker-Compose; you'll need to follow the installation instructions for your system (installing a Saxon processer; Java; and [XSpec](https://github.com/xspec/xspec/wiki/Installation-on-Mac-and-Linux#requirements). We recommend installing [Docker](https://docs.docker.com/v17.09/engine/installation/) & [Docker-Compose](https://docs.docker.com/compose/install/) however, and our `make` commands only work in the Docker context.
+You can install and run the following commands locally without Docker or Docker Compose; you'll need to follow the installation instructions for your system (installing a Saxon processor, Java, and [XSpec](https://github.com/xspec/xspec/wiki/Installation-on-Mac-and-Linux#requirements)). We recommend installing [Docker](https://docs.docker.com/get-started/get-docker/) with [Docker Compose](https://docs.docker.com/compose/install/); our `make` commands run in the Docker context.
 
-Before running any of the below `make` commands, you'll want to make sure Docker is running on your system and `docker-compose` is in your local PATH. To verify this, you can run the following:
+Before running any of the below `make` commands, make sure Docker is running and the Docker Compose plugin is available as `docker compose`. To verify this, run:
 
 ```
-$ docker -v
-Docker version 19.03.4, build 9013bf583a
-$ docker-compose -v
-docker-compose version 1.24.0, build 0aa59064
+$ docker --version
+$ docker compose version
 ```
-You just want both commands to return a version; the version and build numbers may vary from above, and that's okay.
+Both commands should return version information.
 
 Additionally, you'll need this repository, `aggregator_mdx`, available locally, and you need to be in the top level of this repository. If you do not have this repository locally, you can run:
 
@@ -133,9 +131,9 @@ To run all Unit tests (e.g. every `.xspec` file within `tests/schematron/` and w
 $ make test
 ```
 
-All of the above generate test reports in the relevant test directory, e.g. `tests/schematron/xspec` or `tests/schematron/xspec`. These are HTML and XML versions of the output, which can be helpful to review if debugging a failing test (just open the directory in your web browser via a local filepath). These are always ignored by git, so never checked into GitHub.
+All of the above generate test reports in the relevant test directory, e.g. `tests/schematron/xspec` or `tests/xslt/xspec`. These are HTML and XML versions of the output, which can be helpful to review if debugging a failing test (just open the directory in your web browser via a local filepath). These are always ignored by git, so never checked into GitHub.
 
-Alternatively, you can run individual unit tests from within Oxygen. See documentation [here](https://www.oxygenxml.com/doc/versions/23.1/ug-editor/topics/xspec-helper-view-addon.html). Please note that this only tests a single XSpec file. It is handy to troubleshoot and check tests quickly, but since transforms are often run against multiple sample files, the integrity of the repository depends on *all* tests running sucessfully. The Docker commands described above test all of the XSpecs in a folder, and is far more reliable.
+Alternatively, you can run individual unit tests from within Oxygen. See the [XSpec Helper View add-on documentation](https://www.oxygenxml.com/doc/ug-addons/add-ons/xspec-helper-view-addon.html). Please note that this only tests a single XSpec file. It is handy to troubleshoot and check tests quickly, but since transforms are often run against multiple sample files, the integrity of the repository depends on *all* tests running successfully. The Docker commands described above test all of the XSpecs in a folder, and are far more reliable.
 
 ## CI/CD
 
@@ -149,7 +147,7 @@ Current workflows:
   - runs on `ubuntu-latest`
   - sets up Python `3.12`
   - installs dependencies with `pipenv install --dev`
-  - sets up Docker Compose
+  - uses Docker Compose
   - runs `make test`
 - `Workflow Failure Notify`
   - triggers when the `Test` workflow completes with a failure
