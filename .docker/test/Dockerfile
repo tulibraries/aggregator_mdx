@@ -1,8 +1,7 @@
 FROM eclipse-temurin:17-jre
 
-### install Saxon HE
-ENV SAXON_VERSION=11.6
-ENV SAXON_DOWNLOAD_SHA1=09bdbb195580875f3ffb084eaf9ac7a7482776b5
+ENV SAXON_VERSION=12.10
+ENV SAXON_DOWNLOAD_SHA1=1d6492dbfa32ddb2cd432fa3fbb940bf8137a5d2
 
 RUN mkdir -p /saxon && \
     curl -fSL -o /saxon/saxon-he.jar \
