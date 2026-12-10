@@ -167,7 +167,7 @@
         <padig:set string="German Society of Pennsylvania - Henry Keppele Records">papd_sgsop-hkr</padig:set>
         <padig:set string="German Society of Pennsylvania - Henry Melchior Muhlenberg Papers, 1771-1786">papd_sgsop-hmmp1771</padig:set>
         <padig:set string="German Society of Pennsylvania - John F. Ballier Civil War Journal">papd_sgsop-jfbcwj</padig:set>
-        <padig:set string="German Society of Pennsylvania - Neue Welt">papd_Asgsop-nw</padig:set>
+        <padig:set string="German Society of Pennsylvania - Neue Welt">papd_sgsop-nw</padig:set>
         <padig:set string="German Society of Pennsylvania - Philadelphia Demokrat (1838)">papd_sgsop-gsppd1838</padig:set>
         <padig:set string="German Society of Pennsylvania - Philadelphia Demokrat">papd_sgsop-gsppd</padig:set>
         <padig:set string="German Society of Pennsylvania - Singing Societies Collection">papd_sgsop-ssc</padig:set>
